@@ -28,8 +28,22 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '1483471639909975');
 fbq('track', 'PageView');
 
+// Lista de grupos: o bot atualiza sozinho. Cada visitante cai num grupo sorteado (e sempre no mesmo por 24h).
+var GRUPOS_LINK = [];
+function escolherGrupo(url) {
+  try {
+    if (!GRUPOS_LINK.length) return url;
+    var salvo = null;
+    try { salvo = JSON.parse(localStorage.getItem('grupoLink') || 'null'); } catch (e) {}
+    if (salvo && GRUPOS_LINK.indexOf(salvo.u) >= 0 && Date.now() - salvo.t < 86400000) return salvo.u;
+    var u = GRUPOS_LINK[Math.floor(Math.random() * GRUPOS_LINK.length)];
+    try { localStorage.setItem('grupoLink', JSON.stringify({ u: u, t: Date.now() })); } catch (e) {}
+    return u;
+  } catch (e) { return url; }
+}
 function trackLeadAndRedirect(url, grupo) {
-  fbq('track', 'Lead');
+  if (grupo === 'som-automotivo') url = escolherGrupo(url);
+  try { fbq('track', 'Lead'); } catch (e) {}
   if (typeof gtag === 'function') {
     gtag('event', 'click_whatsapp_grupo', { grupo: grupo, link_url: url });
   }
