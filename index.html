@@ -29,7 +29,7 @@ fbq('init', '1483471639909975');
 fbq('track', 'PageView');
 
 // Lista de grupos: o bot atualiza sozinho. Cada visitante cai num grupo sorteado (e sempre no mesmo por 24h).
-var GRUPOS_LINK = ['https://chat.whatsapp.com/IT8LsIIytSv0LkQCDE5Ze1?s=cl&p=i&iam=2'];
+var GRUPOS_LINK = [];
 function escolherGrupo(url) {
   try {
     if (!GRUPOS_LINK.length) return url;
