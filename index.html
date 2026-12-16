@@ -29,7 +29,7 @@ fbq('init', '1483471639909975');
 fbq('track', 'PageView');
 
 // Lista de grupos: o bot atualiza sozinho. Cada visitante cai num grupo sorteado (e sempre no mesmo por 24h).
-var GRUPOS_LINK = [];
+var GRUPOS_LINK = ['https://chat.whatsapp.com/IT8LsIIytSv0LkQCDE5Ze1?s=cl&p=i&iam=2', 'https://chat.whatsapp.com/BJMoDBmB3oSEuihtEqY2c5?s=cl&p=i&iam=2'];
 function escolherGrupo(url) {
   try {
     if (!GRUPOS_LINK.length) return url;
@@ -42,7 +42,7 @@ function escolherGrupo(url) {
   } catch (e) { return url; }
 }
 function trackLeadAndRedirect(url, grupo) {
-  if (grupo === 'som-automotivo') url = escolherGrupo(url);
+  if (grupo === 'som-automotivo' || grupo === 'grupo') url = escolherGrupo(url);
   try { fbq('track', 'Lead'); } catch (e) {}
   if (typeof gtag === 'function') {
     gtag('event', 'click_whatsapp_grupo', { grupo: grupo, link_url: url });
